@@ -1,0 +1,16 @@
+# ============================================================
+#  requirements.txt
+#  Install with: pip install -r requirements.txt
+# ============================================================
+
+# Web framework
+flask==3.0.3
+
+# Production WSGI server (replaces Flask's built-in dev server)
+gunicorn==22.0.0
+
+# NLP / Machine Learning
+scikit-learn==1.5.1
+
+# PDF text extraction
+pdfplumber==0.11.4

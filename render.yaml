@@ -1,0 +1,39 @@
+# ============================================================
+#  render.yaml  —  Render deployment configuration
+#
+#  How to use:
+#  1. Push your project to GitHub
+#  2. Go to https://render.com → New → Web Service
+#  3. Connect your GitHub repo
+#  4. Render will auto-detect this file and configure everything
+# ============================================================
+
+services:
+  - type: web
+    name: resume-screening-system
+    runtime: python
+    region: singapore          # closest to India — change to 'oregon' for US
+    plan: free                 # free tier (spins down after 15 min inactivity)
+
+    # ---- Build step: install all Python packages ----
+    buildCommand: pip install -r requirements.txt
+
+    # ---- Start command: gunicorn serves the Flask app ----
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+
+    # ---- Health check: Render hits this URL to confirm app is up ----
+    healthCheckPath: /health
+
+    # ---- Environment variables ----
+    # SECRET_KEY is set here as a placeholder.
+    # IMPORTANT: Go to Render Dashboard → Your Service → Environment
+    # and change SECRET_KEY to a long random string before going live.
+    envVars:
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true    # Render auto-generates a secure random value
+      - key: UPLOAD_FOLDER
+        value: /tmp/resume_uploads
+      - key: PYTHON_VERSION
+        value: "3.11.0"

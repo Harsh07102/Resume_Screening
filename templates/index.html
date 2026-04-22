@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Screening System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">ResumeAI <span class="logo-tag">NLP Powered</span></div>
+      <p class="tagline">Smart resume screening — built in Python, runs on your machine</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" id="tab-single" onclick="switchTab('single')">
+        Single Resume
+      </button>
+      <button class="tab" id="tab-bulk" onclick="switchTab('bulk')">
+        Bulk Ranking
+      </button>
+    </div>
+
+    <!-- ==================== SINGLE RESUME PANEL ==================== -->
+    <div id="panel-single" class="panel active">
+
+      <div class="tip">
+        <strong>How it works:</strong> Paste a job description and a candidate's resume.
+        The Python NLP engine uses <strong>TF-IDF + Cosine Similarity</strong> to calculate
+        a match score, detect skills, and generate a recommendation — all locally on your machine.
+      </div>
+
+      <div class="two-col">
+
+        <!-- Job Description -->
+        <div class="field">
+          <label for="jd-text">Job Description</label>
+          <textarea id="jd-text" rows="15"
+            placeholder="Paste the job description here...
+
+Example:
+We are looking for a Python Developer with:
+- Machine learning (scikit-learn, TensorFlow)
+- Data analysis (pandas, numpy)
+- SQL and databases
+- Git version control
+- Good communication skills"></textarea>
+        </div>
+
+        <!-- Resume -->
+        <div class="field">
+          <label for="resume-text">Resume (paste text)</label>
+          <textarea id="resume-text" rows="15"
+            placeholder="Paste the candidate's resume here...
+
+Example:
+John Doe — Software Engineer
+Skills: Python, pandas, numpy, scikit-learn, SQL, Git
+Experience: 3 years at ABC Corp
+- Built ML pipelines using scikit-learn
+- Data analysis using pandas
+Education: B.Tech Computer Science"></textarea>
+
+          <!-- OR upload file -->
+          <div class="upload-box" id="upload-box">
+            <span>Or upload resume file</span>
+            <input type="file" id="resume-file" accept=".pdf,.txt"
+                   onchange="handleFileSelect(this)"/>
+            <span id="file-name" class="file-name"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="analyze-btn" onclick="analyzeSingle()">
+          Analyze Match
+        </button>
+        <button class="btn-secondary" onclick="loadExample()">Load Example</button>
+        <button class="btn-secondary" onclick="clearSingle()">Clear</button>
+      </div>
+
+      <!-- Result -->
+      <div id="single-result"></div>
+
+    </div>
+
+
+    <!-- ==================== BULK RANKING PANEL ==================== -->
+    <div id="panel-bulk" class="panel">
+
+      <div class="tip">
+        <strong>Bulk mode:</strong> Add multiple candidates and rank them all against
+        one job description. See who scores highest with matched/missing skills for each.
+      </div>
+
+      <div class="field" style="margin-bottom: 20px;">
+        <label for="bulk-jd">Job Description</label>
+        <textarea id="bulk-jd" rows="7"
+          placeholder="Paste the job description here once. All candidates will be scored against this..."></textarea>
+      </div>
+
+      <div class="section-title">Candidates</div>
+
+      <div id="candidates-list">
+        <!-- Candidate cards added here dynamically -->
+      </div>
+
+      <div class="add-btn" onclick="openModal()">+ Add Candidate</div>
+
+      <div class="btn-row" style="margin-top: 20px;">
+        <button class="btn-primary" id="rank-btn" onclick="rankAll()">
+          Rank All Candidates
+        </button>
+        <button class="btn-secondary" onclick="clearBulk()">Clear All</button>
+      </div>
+
+      <div id="bulk-result"></div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ==================== ADD CANDIDATE MODAL ==================== -->
+  <div id="modal-bg" class="modal-bg" onclick="closeModalBg(event)">
+    <div class="modal">
+      <h3>Add Candidate</h3>
+
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="m-name" placeholder="e.g. Priya Sharma"/>
+      </div>
+
+      <div class="field">
+        <label>Current Role</label>
+        <input type="text" id="m-role" placeholder="e.g. Software Engineer at Infosys"/>
+      </div>
+
+      <div class="field">
+        <label>Resume Text <span class="req">*</span></label>
+        <textarea id="m-resume" rows="9"
+          placeholder="Paste the candidate's resume here..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="addCandidate()">Add Candidate</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
